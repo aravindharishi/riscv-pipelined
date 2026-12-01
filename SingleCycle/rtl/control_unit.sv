@@ -1,4 +1,5 @@
 
+
 module control_unit (
     input  logic [6:0] opcode,
     input  logic [2:0] funct3,
@@ -7,8 +8,17 @@ module control_unit (
     output logic       reg_write,
     output logic       alu_src,
     output logic [3:0] alu_control,
-    output logic       valid_instr
+    output logic       valid_instr,
+
+    output logic       mem_read,
+    output logic       mem_write,
+    output logic       mem_to_reg,
+
+    output logic branch,
+    output logic jump,
+    output logic jump_reg
 );
+
 
     localparam logic [6:0] OP_REG = 7'b0110011;
     localparam logic [6:0] OP_IMM = 7'b0010011;
@@ -29,8 +39,33 @@ module control_unit (
         alu_src     = 1'b0;
         alu_control = ALU_ADD;
         valid_instr = 1'b0;
+        mem_read   = 1'b0;
+        mem_write  = 1'b0;
+        mem_to_reg = 1'b0;
 
         case (opcode)
+
+
+            // LW: Load
+            7'b0000011: begin
+                if (funct3 == 3'b010) begin
+                    alu_src     = 1'b1;
+                    alu_control = ALU_ADD;
+                    mem_read    = 1'b1;
+                    mem_to_reg  = 1'b1;
+                    valid_instr = 1'b1;
+                end
+            end
+
+            // SW: Store
+            7'b0100011: begin
+                if (funct3 == 3'b010) begin
+                    alu_src     = 1'b1;
+                    alu_control = ALU_ADD;
+                    mem_write   = 1'b1;
+                    valid_instr = 1'b1;
+                end
+            end
 
             OP_REG: begin
                 alu_src = 1'b0;
@@ -147,10 +182,50 @@ module control_unit (
                 endcase
             end
 
+
+            // Conditional branches
+            7'b1100011: begin
+                case (funct3)
+                    3'b000,
+                    3'b001,
+                    3'b100,
+                    3'b101,
+                    3'b110,
+                    3'b111: begin
+                        branch      = 1'b1;
+                        valid_instr = 1'b1;
+                    end
+
+                    default: ;
+                endcase
+            end
+
+            // JAL
+            7'b1101111: begin
+                jump        = 1'b1;
+                valid_instr = 1'b1;
+            end
+
+            // JALR
+            7'b1100111: begin
+                if (funct3 == 3'b000) begin
+                    jump        = 1'b1;
+                    jump_reg    = 1'b1;
+                    alu_src     = 1'b1;
+                    alu_control = ALU_ADD;
+                    valid_instr = 1'b1;
+                end
+            end
+
+
             default: ;
         endcase
 
-        reg_write = valid_instr;
+        reg_write = valid_instr &&
+            ((opcode == OP_REG) ||
+             (opcode == OP_IMM) ||
+             (opcode == 7'b0000011) ||
+             jump);
 
     end
 

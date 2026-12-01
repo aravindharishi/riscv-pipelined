@@ -1,0 +1,1107 @@
+$date
+	Tue Dec  1 16:02:59 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_core $end
+$var reg 1 ! clk $end
+$var reg 1 " reset $end
+$scope module dut $end
+$var wire 1 ! clk $end
+$var wire 32 # instruction [31:0] $end
+$var wire 32 $ jalr_target [31:0] $end
+$var wire 1 " reset $end
+$var wire 1 % valid_instr $end
+$var wire 32 & rs2_data [31:0] $end
+$var wire 5 ' rs2 [4:0] $end
+$var wire 32 ( rs1_data [31:0] $end
+$var wire 5 ) rs1 [4:0] $end
+$var wire 1 * reg_write $end
+$var wire 5 + rd [4:0] $end
+$var wire 32 , pc_plus4 [31:0] $end
+$var wire 7 - opcode [6:0] $end
+$var wire 32 . memory_read_data [31:0] $end
+$var wire 1 / mem_write $end
+$var wire 1 0 mem_to_reg $end
+$var wire 1 1 mem_read $end
+$var wire 1 2 jump_reg $end
+$var wire 1 3 jump $end
+$var wire 32 4 immediate [31:0] $end
+$var wire 7 5 funct7 [6:0] $end
+$var wire 3 6 funct3 [2:0] $end
+$var wire 32 7 branch_target [31:0] $end
+$var wire 1 8 branch_taken $end
+$var wire 1 9 branch $end
+$var wire 1 : alu_src $end
+$var wire 32 ; alu_result [31:0] $end
+$var wire 32 < alu_operand_b [31:0] $end
+$var wire 4 = alu_control [3:0] $end
+$var reg 32 > pc [31:0] $end
+$var reg 32 ? pc_next [31:0] $end
+$var reg 32 @ writeback_data [31:0] $end
+$scope module branch_compare $end
+$var wire 32 A rs2_data [31:0] $end
+$var wire 32 B rs1_data [31:0] $end
+$var wire 3 C funct3 [2:0] $end
+$var wire 1 9 branch $end
+$var reg 1 8 branch_taken $end
+$upscope $end
+$scope module control $end
+$var wire 7 D opcode [6:0] $end
+$var wire 7 E funct7 [6:0] $end
+$var wire 3 F funct3 [2:0] $end
+$var parameter 4 G ALU_ADD $end
+$var parameter 4 H ALU_AND $end
+$var parameter 4 I ALU_OR $end
+$var parameter 4 J ALU_SLL $end
+$var parameter 4 K ALU_SLT $end
+$var parameter 4 L ALU_SLTU $end
+$var parameter 4 M ALU_SRA $end
+$var parameter 4 N ALU_SRL $end
+$var parameter 4 O ALU_SUB $end
+$var parameter 4 P ALU_XOR $end
+$var parameter 7 Q OP_IMM $end
+$var parameter 7 R OP_REG $end
+$var reg 4 S alu_control [3:0] $end
+$var reg 1 : alu_src $end
+$var reg 1 9 branch $end
+$var reg 1 3 jump $end
+$var reg 1 2 jump_reg $end
+$var reg 1 1 mem_read $end
+$var reg 1 0 mem_to_reg $end
+$var reg 1 / mem_write $end
+$var reg 1 * reg_write $end
+$var reg 1 % valid_instr $end
+$upscope $end
+$scope module decoder $end
+$var wire 32 T instruction [31:0] $end
+$var wire 5 U rs2 [4:0] $end
+$var wire 5 V rs1 [4:0] $end
+$var wire 5 W rd [4:0] $end
+$var wire 7 X opcode [6:0] $end
+$var wire 7 Y funct7 [6:0] $end
+$var wire 3 Z funct3 [2:0] $end
+$upscope $end
+$scope module dmem $end
+$var wire 1 ! clk $end
+$var wire 1 1 mem_read $end
+$var wire 1 [ mem_write $end
+$var wire 1 " reset $end
+$var wire 32 \ write_data [31:0] $end
+$var wire 32 ] address [31:0] $end
+$var reg 32 ^ read_data [31:0] $end
+$scope begin $ivl_for_loop0 $end
+$var integer 32 _ i [31:0] $end
+$upscope $end
+$upscope $end
+$scope module execute_alu $end
+$var wire 4 ` alu_control [3:0] $end
+$var wire 4 a alu_op [3:0] $end
+$var wire 32 b operand_b [31:0] $end
+$var wire 32 c operand_a [31:0] $end
+$var reg 32 d result [31:0] $end
+$upscope $end
+$scope module imm_gen $end
+$var wire 32 e instruction [31:0] $end
+$var wire 7 f opcode [6:0] $end
+$var reg 32 g immediate [31:0] $end
+$upscope $end
+$scope module registers $end
+$var wire 1 ! clk $end
+$var wire 5 h rd_addr [4:0] $end
+$var wire 32 i rd_data [31:0] $end
+$var wire 1 j reg_write $end
+$var wire 1 " reset $end
+$var wire 5 k rs1_addr [4:0] $end
+$var wire 5 l rs2_addr [4:0] $end
+$var wire 32 m rs2_data [31:0] $end
+$var wire 32 n rs1_data [31:0] $end
+$scope begin $ivl_for_loop1 $end
+$var integer 32 o i [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b110011 R
+b10011 Q
+b100 P
+b1 O
+b110 N
+b111 M
+b1001 L
+b1000 K
+b101 J
+b11 I
+b10 H
+b0 G
+$end
+#0
+$dumpvars
+b0 o
+bx n
+bx m
+bx l
+bx k
+0j
+bx i
+bx h
+b0 g
+bx f
+bx e
+bx d
+bx c
+bx b
+b0 a
+b0 `
+b0 _
+b0 ^
+bx ]
+bx \
+0[
+bx Z
+bx Y
+bx X
+bx W
+bx V
+bx U
+bx T
+b0 S
+bx F
+bx E
+bx D
+bx C
+bx B
+bx A
+bx @
+bx ?
+bx >
+b0 =
+bx <
+bx ;
+0:
+x9
+08
+bx 7
+bx 6
+bx 5
+b0 4
+x3
+x2
+01
+00
+0/
+b0 .
+bx -
+bx ,
+bx +
+0*
+bx )
+bx (
+bx '
+bx &
+0%
+bx0 $
+bx #
+1"
+0!
+$end
+#5000
+b101 @
+b101 i
+b100 $
+b101 ;
+b101 ]
+b101 d
+b101 <
+b101 b
+b0 (
+b0 B
+b0 c
+b0 n
+b0 &
+b0 A
+b0 \
+b0 m
+1*
+1%
+1:
+b10011 -
+b10011 D
+b10011 X
+b1 +
+b1 W
+b1 h
+b0 6
+b0 C
+b0 F
+b0 Z
+b0 )
+b0 V
+b0 k
+b101 '
+b101 U
+b101 l
+b0 5
+b0 E
+b0 Y
+b101 4
+b101 g
+b10011 f
+b10100000000000010010011 #
+b10100000000000010010011 T
+b10100000000000010010011 e
+b100 ?
+b100 ,
+b101 7
+b0 >
+b100000000 _
+b100000 o
+1!
+#10000
+0!
+#15000
+b100000000 _
+b100000 o
+1!
+#20000
+1j
+0"
+0!
+#25000
+b0 @
+b0 i
+b0 $
+b0 ;
+b0 ]
+b0 d
+b0 <
+b0 b
+b10 +
+b10 W
+b10 h
+b0 '
+b0 U
+b0 l
+b0 4
+b0 g
+b100010011 #
+b100010011 T
+b100010011 e
+b1000 ?
+b1000 ,
+b100 7
+b100 >
+1!
+#30000
+0!
+#35000
+b101 @
+b101 i
+b100 $
+b101 ;
+b101 ]
+b101 d
+b101 <
+b101 b
+1%
+0:
+1*
+b101 &
+b101 A
+b101 \
+b101 m
+b110011 -
+b110011 D
+b110011 X
+b10 )
+b10 V
+b10 k
+b1 '
+b1 U
+b1 l
+b110011 f
+b100010000000100110011 #
+b100010000000100110011 T
+b100010000000100110011 e
+b1100 ?
+b1100 ,
+b1000 7
+b1000 >
+1!
+#40000
+0!
+#45000
+b0 &
+b0 A
+b0 \
+b0 m
+b11111111111111111111111111111111 <
+b11111111111111111111111111111111 b
+1:
+1%
+1*
+b10011 -
+b10011 D
+b10011 X
+b1 +
+b1 W
+b1 h
+b1 )
+b1 V
+b1 k
+b11111 '
+b11111 U
+b11111 l
+b1111111 5
+b1111111 E
+b1111111 Y
+b11111111111111111111111111111111 4
+b11111111111111111111111111111111 g
+b10011 f
+b100 @
+b100 i
+b100 $
+b11111111111100001000000010010011 #
+b11111111111100001000000010010011 T
+b11111111111100001000000010010011 e
+b100 ;
+b100 ]
+b100 d
+b10000 ?
+b101 (
+b101 B
+b101 c
+b101 n
+b10000 ,
+b1011 7
+b1100 >
+1!
+#50000
+0!
+#55000
+xj
+18
+19
+1%
+0:
+x*
+b0 <
+b0 b
+b100 @
+b100 i
+b100 $
+b1100011 -
+b1100011 D
+b1100011 X
+b11001 +
+b11001 W
+b11001 h
+b1 6
+b1 C
+b1 F
+b1 Z
+b0 '
+b0 U
+b0 l
+b11111111111111111111111111111000 4
+b11111111111111111111111111111000 g
+b1100011 f
+b100 ;
+b100 ]
+b100 d
+b11111110000000001001110011100011 #
+b11111110000000001001110011100011 T
+b11111110000000001001110011100011 e
+b100 (
+b100 B
+b100 c
+b100 n
+b1000 ?
+b10100 ,
+b1000 7
+b10000 >
+1!
+#60000
+0!
+#65000
+b1001 @
+b1001 i
+b1000 $
+b1001 ;
+b1001 ]
+b1001 d
+b101 (
+b101 B
+b101 c
+b101 n
+b100 <
+b100 b
+1j
+08
+b100 &
+b100 A
+b100 \
+b100 m
+1%
+1*
+b110011 -
+b110011 D
+b110011 X
+b10 +
+b10 W
+b10 h
+b0 6
+b0 C
+b0 F
+b0 Z
+b10 )
+b10 V
+b10 k
+b1 '
+b1 U
+b1 l
+b0 5
+b0 E
+b0 Y
+b0 4
+b0 g
+b110011 f
+b100010000000100110011 #
+b100010000000100110011 T
+b100010000000100110011 e
+b1100 ?
+b1100 ,
+b1000 7
+b1000 >
+1!
+#70000
+0!
+#75000
+b0 &
+b0 A
+b0 \
+b0 m
+b11111111111111111111111111111111 <
+b11111111111111111111111111111111 b
+1:
+1%
+1*
+b11 @
+b11 i
+b10 $
+b10011 -
+b10011 D
+b10011 X
+b1 +
+b1 W
+b1 h
+b1 )
+b1 V
+b1 k
+b11111 '
+b11111 U
+b11111 l
+b1111111 5
+b1111111 E
+b1111111 Y
+b11111111111111111111111111111111 4
+b11111111111111111111111111111111 g
+b10011 f
+b11 ;
+b11 ]
+b11 d
+b11111111111100001000000010010011 #
+b11111111111100001000000010010011 T
+b11111111111100001000000010010011 e
+b100 (
+b100 B
+b100 c
+b100 n
+b10000 ?
+b10000 ,
+b1011 7
+b1100 >
+1!
+#80000
+0!
+#85000
+b10 $
+xj
+18
+1%
+0:
+x*
+b0 <
+b0 b
+b1100011 -
+b1100011 D
+b1100011 X
+b11001 +
+b11001 W
+b11001 h
+b1 6
+b1 C
+b1 F
+b1 Z
+b0 '
+b0 U
+b0 l
+b11111111111111111111111111111000 4
+b11111111111111111111111111111000 g
+b1100011 f
+b11 @
+b11 i
+b11111110000000001001110011100011 #
+b11111110000000001001110011100011 T
+b11111110000000001001110011100011 e
+b11 ;
+b11 ]
+b11 d
+b1000 ?
+b11 (
+b11 B
+b11 c
+b11 n
+b10100 ,
+b1000 7
+b10000 >
+1!
+#90000
+0!
+#95000
+b1100 @
+b1100 i
+b1100 $
+b1100 ;
+b1100 ]
+b1100 d
+b1001 (
+b1001 B
+b1001 c
+b1001 n
+b11 <
+b11 b
+1j
+08
+b11 &
+b11 A
+b11 \
+b11 m
+1%
+1*
+b110011 -
+b110011 D
+b110011 X
+b10 +
+b10 W
+b10 h
+b0 6
+b0 C
+b0 F
+b0 Z
+b10 )
+b10 V
+b10 k
+b1 '
+b1 U
+b1 l
+b0 5
+b0 E
+b0 Y
+b0 4
+b0 g
+b110011 f
+b100010000000100110011 #
+b100010000000100110011 T
+b100010000000100110011 e
+b1100 ?
+b1100 ,
+b1000 7
+b1000 >
+1!
+#100000
+0!
+#105000
+b0 &
+b0 A
+b0 \
+b0 m
+b11111111111111111111111111111111 <
+b11111111111111111111111111111111 b
+1:
+1%
+1*
+b10011 -
+b10011 D
+b10011 X
+b1 +
+b1 W
+b1 h
+b1 )
+b1 V
+b1 k
+b11111 '
+b11111 U
+b11111 l
+b1111111 5
+b1111111 E
+b1111111 Y
+b11111111111111111111111111111111 4
+b11111111111111111111111111111111 g
+b10011 f
+b10 @
+b10 i
+b10 $
+b11111111111100001000000010010011 #
+b11111111111100001000000010010011 T
+b11111111111100001000000010010011 e
+b10 ;
+b10 ]
+b10 d
+b10000 ?
+b11 (
+b11 B
+b11 c
+b11 n
+b10000 ,
+b1011 7
+b1100 >
+1!
+#110000
+0!
+#115000
+xj
+18
+1%
+0:
+x*
+b0 <
+b0 b
+b10 @
+b10 i
+b10 $
+b1100011 -
+b1100011 D
+b1100011 X
+b11001 +
+b11001 W
+b11001 h
+b1 6
+b1 C
+b1 F
+b1 Z
+b0 '
+b0 U
+b0 l
+b11111111111111111111111111111000 4
+b11111111111111111111111111111000 g
+b1100011 f
+b10 ;
+b10 ]
+b10 d
+b11111110000000001001110011100011 #
+b11111110000000001001110011100011 T
+b11111110000000001001110011100011 e
+b10 (
+b10 B
+b10 c
+b10 n
+b1000 ?
+b10100 ,
+b1000 7
+b10000 >
+1!
+#120000
+0!
+#125000
+b1110 @
+b1110 i
+b1110 $
+b1110 ;
+b1110 ]
+b1110 d
+b1100 (
+b1100 B
+b1100 c
+b1100 n
+b10 <
+b10 b
+1j
+08
+b10 &
+b10 A
+b10 \
+b10 m
+1%
+1*
+b110011 -
+b110011 D
+b110011 X
+b10 +
+b10 W
+b10 h
+b0 6
+b0 C
+b0 F
+b0 Z
+b10 )
+b10 V
+b10 k
+b1 '
+b1 U
+b1 l
+b0 5
+b0 E
+b0 Y
+b0 4
+b0 g
+b110011 f
+b100010000000100110011 #
+b100010000000100110011 T
+b100010000000100110011 e
+b1100 ?
+b1100 ,
+b1000 7
+b1000 >
+1!
+#130000
+0!
+#135000
+b0 &
+b0 A
+b0 \
+b0 m
+b11111111111111111111111111111111 <
+b11111111111111111111111111111111 b
+1:
+1%
+1*
+b1 @
+b1 i
+b0 $
+b10011 -
+b10011 D
+b10011 X
+b1 +
+b1 W
+b1 h
+b1 )
+b1 V
+b1 k
+b11111 '
+b11111 U
+b11111 l
+b1111111 5
+b1111111 E
+b1111111 Y
+b11111111111111111111111111111111 4
+b11111111111111111111111111111111 g
+b10011 f
+b1 ;
+b1 ]
+b1 d
+b11111111111100001000000010010011 #
+b11111111111100001000000010010011 T
+b11111111111100001000000010010011 e
+b10 (
+b10 B
+b10 c
+b10 n
+b10000 ?
+b10000 ,
+b1011 7
+b1100 >
+1!
+#140000
+0!
+#145000
+b0 $
+xj
+18
+1%
+0:
+x*
+b0 <
+b0 b
+b1100011 -
+b1100011 D
+b1100011 X
+b11001 +
+b11001 W
+b11001 h
+b1 6
+b1 C
+b1 F
+b1 Z
+b0 '
+b0 U
+b0 l
+b11111111111111111111111111111000 4
+b11111111111111111111111111111000 g
+b1100011 f
+b1 @
+b1 i
+b11111110000000001001110011100011 #
+b11111110000000001001110011100011 T
+b11111110000000001001110011100011 e
+b1 ;
+b1 ]
+b1 d
+b1000 ?
+b1 (
+b1 B
+b1 c
+b1 n
+b10100 ,
+b1000 7
+b10000 >
+1!
+#150000
+0!
+#155000
+b1111 @
+b1111 i
+b1110 $
+b1111 ;
+b1111 ]
+b1111 d
+b1110 (
+b1110 B
+b1110 c
+b1110 n
+b1 <
+b1 b
+1j
+08
+b1 &
+b1 A
+b1 \
+b1 m
+1%
+1*
+b110011 -
+b110011 D
+b110011 X
+b10 +
+b10 W
+b10 h
+b0 6
+b0 C
+b0 F
+b0 Z
+b10 )
+b10 V
+b10 k
+b1 '
+b1 U
+b1 l
+b0 5
+b0 E
+b0 Y
+b0 4
+b0 g
+b110011 f
+b100010000000100110011 #
+b100010000000100110011 T
+b100010000000100110011 e
+b1100 ?
+b1100 ,
+b1000 7
+b1000 >
+1!
+#160000
+0!
+#165000
+b0 &
+b0 A
+b0 \
+b0 m
+b11111111111111111111111111111111 <
+b11111111111111111111111111111111 b
+1:
+1%
+1*
+b10011 -
+b10011 D
+b10011 X
+b1 +
+b1 W
+b1 h
+b1 )
+b1 V
+b1 k
+b11111 '
+b11111 U
+b11111 l
+b1111111 5
+b1111111 E
+b1111111 Y
+b11111111111111111111111111111111 4
+b11111111111111111111111111111111 g
+b10011 f
+b0 @
+b0 i
+b0 $
+b11111111111100001000000010010011 #
+b11111111111100001000000010010011 T
+b11111111111100001000000010010011 e
+b0 ;
+b0 ]
+b0 d
+b10000 ?
+b1 (
+b1 B
+b1 c
+b1 n
+b10000 ,
+b1011 7
+b1100 >
+1!
+#170000
+0!
+#175000
+xj
+1%
+0:
+x*
+b0 <
+b0 b
+b0 @
+b0 i
+b0 $
+b1100011 -
+b1100011 D
+b1100011 X
+b11001 +
+b11001 W
+b11001 h
+b1 6
+b1 C
+b1 F
+b1 Z
+b0 '
+b0 U
+b0 l
+b11111111111111111111111111111000 4
+b11111111111111111111111111111000 g
+b1100011 f
+08
+b0 ;
+b0 ]
+b0 d
+b11111110000000001001110011100011 #
+b11111110000000001001110011100011 T
+b11111110000000001001110011100011 e
+b0 (
+b0 B
+b0 c
+b0 n
+b10100 ?
+b10100 ,
+b1000 7
+b10000 >
+1!
+#180000
+0!
+#185000
+b1111 @
+b1111 i
+b1110 $
+b1111 ;
+b1111 ]
+b1111 d
+b1111 (
+b1111 B
+b1111 c
+b1111 n
+1j
+08
+1:
+1%
+1*
+b10011 -
+b10011 D
+b10011 X
+b11 +
+b11 W
+b11 h
+b0 6
+b0 C
+b0 F
+b0 Z
+b10 )
+b10 V
+b10 k
+b0 5
+b0 E
+b0 Y
+b0 4
+b0 g
+b10011 f
+b10000000110010011 #
+b10000000110010011 T
+b10000000110010011 e
+b11000 ?
+b11000 ,
+b10100 7
+b10100 >
+1!
+#190000
+0!
+#195000
+bx @
+bx i
+bx0 $
+bx ;
+bx ]
+bx d
+bx <
+bx b
+0j
+bx (
+bx B
+bx c
+bx n
+bx &
+bx A
+bx \
+bx m
+0%
+0:
+0*
+bx -
+bx D
+bx X
+bx +
+bx W
+bx h
+bx 6
+bx C
+bx F
+bx Z
+bx )
+bx V
+bx k
+bx '
+bx U
+bx l
+bx 5
+bx E
+bx Y
+bx f
+bx #
+bx T
+bx e
+b11100 ?
+b11100 ,
+b11000 7
+b11000 >
+1!
+#196000

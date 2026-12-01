@@ -25,6 +25,23 @@ module riscv_core (
     logic [3:0] alu_control;
     logic valid_instr;
 
+    logic mem_read;
+    logic mem_write;
+    logic mem_to_reg;
+
+    logic [31:0] memory_read_data;
+    logic [31:0] writeback_data;
+
+    logic branch;
+    logic branch_taken;
+    logic jump;
+    logic jump_reg;
+
+    logic [31:0] pc_next;
+    logic [31:0] pc_plus4;
+    logic [31:0] branch_target;
+    logic [31:0] jalr_target;
+
     initial begin
         $readmemh("programs/test.hex", instr_mem);
     end
@@ -36,7 +53,7 @@ module riscv_core (
         if (reset)
             pc <= 32'd0;
         else
-            pc <= pc + 32'd4;
+            pc <= pc_next;
     end
 
     instruction_decoder decoder (
@@ -54,15 +71,26 @@ module riscv_core (
         .immediate(immediate)
     );
 
+    
     control_unit control (
         .opcode(opcode),
         .funct3(funct3),
         .funct7(funct7),
+
         .reg_write(reg_write),
         .alu_src(alu_src),
         .alu_control(alu_control),
-        .valid_instr(valid_instr)
+        .valid_instr(valid_instr),
+
+        .mem_read(mem_read),
+        .mem_write(mem_write),
+        .mem_to_reg(mem_to_reg),
+
+        .branch(branch),
+        .jump(jump),
+        .jump_reg(jump_reg)
     );
+
 
     regfile registers (
         .clk(clk),
@@ -72,7 +100,7 @@ module riscv_core (
         .rs1_data(rs1_data),
         .rs2_data(rs2_data),
         .rd_addr(rd),
-        .rd_data(alu_result),
+        .rd_data(writeback_data),
         .reg_write(reg_write && !reset)
     );
 
@@ -84,5 +112,56 @@ module riscv_core (
         .alu_control(alu_control),
         .result(alu_result)
     );
+
+    branch_unit branch_compare (
+        .rs1_data(rs1_data),
+        .rs2_data(rs2_data),
+        .funct3(funct3),
+        .branch(branch),
+        .branch_taken(branch_taken)
+    );
+
+    data_memory dmem (
+        .clk(clk),
+        .reset(reset),
+
+        .mem_write(mem_write && !reset),
+        .mem_read(mem_read),
+
+        .address(alu_result),
+        .write_data(rs2_data),
+
+        .read_data(memory_read_data)
+    );
+
+    assign pc_plus4      = pc + 32'd4;
+    assign branch_target = pc + immediate;
+    assign jalr_target   = alu_result & 32'hFFFFFFFE;
+
+    always_comb begin
+
+        if (jump)
+            writeback_data = pc_plus4;
+
+        else if (mem_to_reg)
+            writeback_data = memory_read_data;
+
+        else
+            writeback_data = alu_result;
+
+    end
+
+    always_comb begin
+
+        pc_next = pc_plus4;
+
+        if (jump && jump_reg)
+            pc_next = jalr_target;
+
+        else if (jump || branch_taken)
+            pc_next = branch_target;
+
+    end
+
 
 endmodule
